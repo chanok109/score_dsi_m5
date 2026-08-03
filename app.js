@@ -52,8 +52,8 @@ const BarValueLabelPlugin = {
     const data = chart.data.datasets[datasetIndex]?.data ?? [];
 
     ctx.save();
-    ctx.font = "800 12px Sarabun, sans-serif";
-    ctx.fillStyle = "rgba(15,23,42,.78)";
+    ctx.font = "800 12px Kanit, sans-serif";
+    ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
     ctx.textAlign = "center";
     ctx.textBaseline = "bottom";
 
@@ -155,7 +155,7 @@ const DoughnutPercentLabelPlugin = {
 
     // ===== วาดเส้น + ข้อความ =====
     ctx.save();
-    ctx.font = "700 12px Sarabun, sans-serif";
+    ctx.font = "700 12px Kanit, sans-serif";
     ctx.fillStyle = "#0f172a";
     ctx.strokeStyle = "rgba(0,0,0,0.35)";
     ctx.lineWidth = 1;
@@ -208,20 +208,11 @@ const RemoveDoughnutCenterText = {
 
     const r = inner + safeExtra;
 
-    // สีพื้นหลัง: ใช้พื้นหลังของ canvas parent (เนียน)
-    let bg = pluginOptions?.bgColor;
-    if (!bg) {
-      const parent = chart.canvas?.parentElement;
-      bg = parent ? getComputedStyle(parent).backgroundColor : "#ffffff";
-      if (!bg || bg === "rgba(0, 0, 0, 0)") bg = "#ffffff";
-    }
-
     const { ctx } = chart;
     ctx.save();
+    ctx.globalCompositeOperation = 'destination-out';
     ctx.beginPath();
     ctx.arc(x, y, r, 0, Math.PI * 2);
-    ctx.closePath();
-    ctx.fillStyle = bg;
     ctx.fill();
     ctx.restore();
   },
@@ -392,6 +383,8 @@ function renderAvgChart(s) {
           label: "คะแนนเฉลี่ย",
           // ✅ คะแนนเฉลี่ยจริง ไม่คิดเปอร์เซ็นต์
           data: [s.avgA, s.avgM, s.avgF, s.avgT],
+          backgroundColor: ["#38bdf8", "#9494e8", "#ff7eb3", "#e2e8f0"],
+          borderColor: "rgba(255,255,255,0.8)",
           borderWidth: 1,
           borderRadius: 10,
         },
@@ -410,7 +403,16 @@ function renderAvgChart(s) {
         barValueLabel: { decimals: 2 }, // ตัวเลขล้วนบนหัวแท่ง
       },
       scales: {
-        y: { beginAtZero: true, suggestedMax: 100, ticks: { stepSize: 10 } },
+        y: { 
+          beginAtZero: true, 
+          suggestedMax: 100, 
+          ticks: { stepSize: 10, color: 'rgba(15,23,42,0.7)' },
+          grid: { color: 'rgba(15,23,42,0.06)', drawBorder: false }
+        },
+        x: {
+          ticks: { color: 'rgba(15,23,42,0.8)', font: { family: 'Kanit' } },
+          grid: { display: false }
+        }
       },
     },
   });
@@ -430,13 +432,19 @@ function renderGradeChart(s) {
         "เกรด 3 (70–74)",
         "ต้องปรับปรุง (<70)",
       ],
-      datasets: [{ data: [d.g4, d.g35, d.g3, d.improve], borderWidth: 1 }],
+      datasets: [{ 
+        data: [d.g4, d.g35, d.g3, d.improve], 
+        backgroundColor: ["#bfe8d1", "#bfe3ff", "#ffd1e8", "#ff8a8a"],
+        borderColor: "#ffffff",
+        borderWidth: 2,
+        hoverOffset: 4
+      }],
     },
     options: {
       responsive: true,
       maintainAspectRatio: false,
       plugins: {
-        legend: { position: "bottom" },
+        legend: { position: "bottom", labels: { color: 'rgba(15,23,42,0.8)', font: { family: 'Kanit' } } },
         doughnutPercentLabel: {},
         removeDoughnutCenterText: {}, // ✅ ลบตัวเลขกลางวง
       },
@@ -468,6 +476,10 @@ function renderM5RoomAverageChart() {
         {
           label: "คะแนนเฉลี่ยแต่ละห้อง",
           data,
+          backgroundColor: "#bfe3ff",
+          hoverBackgroundColor: "#9cd3ff",
+          borderColor: "rgba(255,255,255,0.5)",
+          borderWidth: 1,
           borderRadius: 10,
         },
       ],
@@ -485,7 +497,16 @@ function renderM5RoomAverageChart() {
         barValueLabel: { decimals: 2 }, // ✅ ไม่มี % ไม่มี label อื่น
       },
       scales: {
-        y: { beginAtZero: true, max: 100 },
+        y: { 
+          beginAtZero: true, 
+          max: 100,
+          ticks: { color: 'rgba(15,23,42,0.7)' },
+          grid: { color: 'rgba(15,23,42,0.06)', drawBorder: false }
+        },
+        x: {
+          ticks: { color: 'rgba(15,23,42,0.8)', font: { family: 'Kanit' } },
+          grid: { display: false }
+        }
       },
     },
   });
@@ -500,13 +521,19 @@ function renderM5GradeChart() {
     type: "doughnut",
     data: {
       labels: ["เกรด 4", "เกรด 3.5", "เกรด 3", "ปรับปรุง"],
-      datasets: [{ data: [s.g4, s.g35, s.g3, s.improve], borderWidth: 1 }],
+      datasets: [{ 
+        data: [s.g4, s.g35, s.g3, s.improve], 
+        backgroundColor: ["#bfe8d1", "#bfe3ff", "#ffd1e8", "#ff8a8a"],
+        borderColor: "#ffffff",
+        borderWidth: 2,
+        hoverOffset: 4
+      }],
     },
     options: {
       responsive: true,
       maintainAspectRatio: false,
       plugins: {
-        legend: { position: "bottom" },
+        legend: { position: "bottom", labels: { color: 'rgba(15,23,42,0.8)', font: { family: 'Kanit' } } },
         doughnutPercentLabel: {},
         removeDoughnutCenterText: {},
       },
